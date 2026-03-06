@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder Dashboard - ZOM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="bg-white border-b sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-extrabold text-xl">ZOM</a>
+      <div class="flex items-center gap-2">
+        <span id="me" class="text-sm text-slate-600">Founder</span>
+        <a href="index.html" class="px-3 py-2 rounded hover:bg-slate-100">Marketplace</a>
+        <button id="btnOut" class="px-3 py-2 rounded border">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <section class="bg-white rounded-xl shadow p-5">
+      <h1 class="text-2xl font-extrabold">Founder Dashboard</h1>
+      <p class="text-slate-600">Control platform commission and view revenue analytics.</p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Total earnings</div>
+        <div id="revTotal" class="text-2xl font-extrabold text-green-700">ZMW 0.00</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Daily revenue (latest)</div>
+        <div id="revDaily" class="text-2xl font-extrabold">ZMW 0.00</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Monthly revenue (latest)</div>
+        <div id="revMonthly" class="text-2xl font-extrabold">ZMW 0.00</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Commission %</div>
+        <div class="flex items-center gap-2 mt-1">
+          <input id="commissionPct" type="number" min="0" max="50" step="0.01" class="w-28 border rounded px-3 py-2" />
+          <button id="btnSaveCommission" class="px-3 py-2 rounded bg-gray-900 text-white">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Buyers</div>
+        <div id="cBuyers" class="text-2xl font-extrabold">0</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Sellers</div>
+        <div id="cSellers" class="text-2xl font-extrabold">0</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Products</div>
+        <div id="cProducts" class="text-2xl font-extrabold">0</div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-4">
+        <div class="text-sm text-slate-600">Orders</div>
+        <div id="cOrders" class="text-2xl font-extrabold">0</div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-xl shadow p-4">
+      <h2 class="text-xl font-bold">Transaction History</h2>
+      <div class="overflow-auto mt-3">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="p-2 text-left">Order</th>
+              <th class="p-2 text-left">Total</th>
+              <th class="p-2 text-left">Commission %</th>
+              <th class="p-2 text-left">Platform</th>
+              <th class="p-2 text-left">Seller payout</th>
+            </tr>
+          </thead>
+          <tbody id="txTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script type="module" src="./js/admin-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+:root {
+  --zom-bg: #f8fafc;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  min-height: 100vh;
+}
+
+.modal-panel {
+  max-height: calc(100vh - 5rem);
+  overflow: auto;
+}
