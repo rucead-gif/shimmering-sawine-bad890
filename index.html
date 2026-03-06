@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOM (Zambia Online Market)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="bg-white border-b sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-extrabold text-xl">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded bg-green-700 text-white">Z</span>
+        <span>ZOM</span>
+      </a>
+
+      <nav class="flex items-center gap-2">
+        <a href="seller.html" class="px-3 py-2 rounded hover:bg-slate-100">Seller</a>
+        <a href="admin.html" class="px-3 py-2 rounded hover:bg-slate-100">Founder</a>
+        <button id="btnCart" class="px-3 py-2 rounded bg-gray-900 text-white hover:bg-black">
+          Cart <span id="cartCount" class="ml-1 text-xs bg-white/20 px-2 py-0.5 rounded">0</span>
+        </button>
+        <button id="btnAuth" class="px-3 py-2 rounded bg-green-700 text-white hover:bg-green-800">Sign in</button>
+        <button id="btnSignOut" class="hidden px-3 py-2 rounded border">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <section class="bg-gradient-to-r from-green-700 to-emerald-600 rounded-2xl p-6 text-white">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold">ZOM - Zambia Online Market</h1>
+          <p class="mt-2 text-white/90">Buy and sell in Zambia. Negotiate with offers, chat, and checkout via Mobile Money.</p>
+        </div>
+        <div class="bg-white/10 rounded-xl p-4">
+          <div class="text-sm">Signed in as</div>
+          <div id="whoami" class="font-semibold">Guest</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold">Latest listings</h2>
+          <p class="text-slate-600">Click View to negotiate or add products to cart.</p>
+        </div>
+      </div>
+      <div id="grid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="hidden fixed inset-0 bg-black/50 z-50">
+    <div class="max-w-xl mx-auto mt-10 bg-white rounded-xl shadow p-4 modal-panel">
+      <div class="flex items-center justify-between">
+        <div id="modalTitle" class="font-bold">ZOM</div>
+        <button id="modalClose" class="px-3 py-1 rounded hover:bg-slate-100">X</button>
+      </div>
+      <div id="modalBody" class="mt-3"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
