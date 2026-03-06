@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isFounder() { return signedIn() && (request.auth.token.email == 'rucead@gmail.com'); }
+
+    match /config/{docId} {
+      allow read: if signedIn();
+      allow write: if isFounder();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.sellerId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.sellerId == request.auth.uid;
+    }
+
+    match /offers/{offerId} {
+      allow read: if signedIn() && (resource.data.buyerId == request.auth.uid || resource.data.sellerId == request.auth.uid || isFounder());
+      allow create: if signedIn() && request.resource.data.buyerId == request.auth.uid;
+      allow update: if signedIn() && (
+        (resource.data.buyerId == request.auth.uid) ||
+        (resource.data.sellerId == request.auth.uid) ||
+        isFounder()
+      );
+      allow delete: if isFounder();
+    }
+
+    match /chats/{chatId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.participants;
+      allow create, update: if signedIn() && request.auth.uid in request.resource.data.participants;
+
+      match /messages/{messageId} {
+        allow read: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+      }
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn() && (
+        resource.data.buyerId == request.auth.uid ||
+        resource.data.sellerId == request.auth.uid ||
+        isFounder()
+      );
+
+      allow create: if signedIn() && request.resource.data.buyerId == request.auth.uid;
+
+      // Seller can update status; Founder can do anything
+      allow update: if isFounder() || (
+        signedIn() && request.auth.uid == resource.data.sellerId
+      );
+    }
+
+    match /analytics/{docId} {
+      allow read: if isFounder();
+      allow write: if isFounder();
+
+      match /{sub=**} {
+        allow read, write: if isFounder();
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+ZOM (Zambia Online Market) - Setup
+
+1) Firebase
+- Create Firebase project
+- Enable Authentication: Email/Password
+- Create Firestore database
+- Paste Firestore rules from firestore.rules.txt into Firebase Console -> Firestore -> Rules
+- Update /js/firebase.js with your firebaseConfig
+
+2) Founder control
+- Founder access is enforced by Firestore rules function isFounder(): request.auth.token.email == 'rucead@gmail.com'
+- Sign up / sign in using that email for Founder dashboard.
+- If you want to change founder email, update both:
+  - /js/firebase.js (ZOM.founderEmail)
+  - firestore.rules.txt (isFounder())
+
+3) Netlify deploy
+- Drag-and-drop this folder to Netlify (or connect repo)
+- Publish directory is '.'
+
+4) Using the system
+- Create account as Buyer (default) or Seller.
+- Sellers add products at /seller.html
+- Buyers browse and add to cart on /
+- Checkout uses Mobile Money demo flow (stores momoNetwork + paymentRef)
+- Sellers update order status; when set to 'completed' the platform commission is applied and analytics update.
+
+5) Negotiation + Chat
+- On product view: Make Offer -> creates an offer and chat thread.
+- Seller sees offers and can accept/reject/counter.
+
+Notes
+- For real Mobile Money payment processing you need a server-side integration (Netlify Function / Cloud Function) with provider credentials.
